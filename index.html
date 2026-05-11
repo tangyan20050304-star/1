@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目技能信息登记</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            max-width: 600px;
+            width: 100%;
+        }
+        h1 {
+            color: #2d3748;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            color: #4a5568;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #2d3748;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+        }
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #4299e1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #3182ce;
+        }
+        .success-message {
+            display: none;
+            color: #38a169;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>项目技能信息登记</h1>
+        <form id="skillForm">
+            <div class="form-group">
+                <label for="name">姓名 *</label>
+                <input type="text" id="name" required>
+            </div>
+            <div class="form-group">
+                <label for="studentId">学号/工号</label>
+                <input type="text" id="studentId">
+            </div>
+            <div class="form-group">
+                <label for="contact">联系方式（电话/微信）*</label>
+                <input type="text" id="contact" required>
+            </div>
+
+            <div class="form-group">
+                <label>你能提供的技能（可多选）</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="skill1" name="provideSkill" value="编程开发">
+                        <label for="skill1">编程开发</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="skill2" name="provideSkill" value="设计美工">
+                        <label for="skill2">设计美工</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="skill3" name="provideSkill" value="文案写作">
+                        <label for="skill3">文案写作</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="skill4" name="provideSkill" value="数据分析">
+                        <label for="skill4">数据分析</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="skill5" name="provideSkill" value="视频剪辑">
+                        <label for="skill5">视频剪辑</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="skill6" name="provideSkill" value="其他">
+                        <label for="skill6">其他</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>你需要学习的技能（可多选）</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="need1" name="needSkill" value="编程开发">
+                        <label for="need1">编程开发</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="need2" name="needSkill" value="设计美工">
+                        <label for="need2">设计美工</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="need3" name="needSkill" value="文案写作">
+                        <label for="need3">文案写作</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="need4" name="needSkill" value="数据分析">
+                        <label for="need4">数据分析</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="need5" name="needSkill" value="视频剪辑">
+                        <label for="need5">视频剪辑</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="need6" name="needSkill" value="其他">
+                        <label for="need6">其他</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="level">技能水平（主要技能）</label>
+                <select id="level">
+                    <option value="初级">初级</option>
+                    <option value="中级">中级</option>
+                    <option value="高级">高级</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="remark">备注说明（可补充其他信息）</label>
+                <textarea id="remark" rows="4"></textarea>
+            </div>
+
+            <button type="submit">提交信息</button>
+            <div class="success-message" id="successMsg">提交成功！感谢你的参与</div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('skillForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // 获取表单数据
+            const name = document.getElementById('name').value;
+            const studentId = document.getElementById('studentId').value;
+            const contact = document.getElementById('contact').value;
+            const level = document.getElementById('level').value;
+            const remark = document.getElementById('remark').value;
+
+            // 获取多选的技能
+            const provideSkills = Array.from(document.querySelectorAll('input[name="provideSkill"]:checked')).map(el => el.value);
+            const needSkills = Array.from(document.querySelectorAll('input[name="needSkill"]:checked')).map(el => el.value);
+
+            // 这里你可以把数据发送到自己的邮箱或服务器
+            console.log("表单数据：", {
+                name, studentId, contact, provideSkills, needSkills, level, remark
+            });
+
+            // 模拟提交成功
+            document.getElementById('successMsg').style.display = 'block';
+            this.reset();
+        });
+    </script>
+</body>
+</html>
